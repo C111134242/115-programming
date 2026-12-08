@@ -1,0 +1,60 @@
+對話問題與回答統整
+日期：2026-12-08
+
+本檔整理本次對話中的需求、選擇與處理結果，依發生順序編排。
+
+【一、MediaPipe 手勢辨識儲存格】
+
+問題：在 habdcheck.ipynb 最底下新增一個文字儲存格和一個程式碼儲存格。程式使用新版 MediaPipe 偵測手勢，在畫面左下角顯示手勢；未偵測到時顯示「無手勢」。文字儲存格用繁體中文說明程式重點，並以表格和圖示列出可辨識手勢。
+
+回答：資料夾中實際存在的是 handcheck.ipynb，因此在該檔案新增了 MediaPipe Tasks GestureRecognizer 手勢辨識程式與說明。程式會自動下載模型、顯示偵測結果；說明列出握拳、張開手掌、食指向上、倒讚、讚、勝利手勢及 I Love You 手勢。
+
+後續問題：目前左右手顯示相反，請讓鏡頭畫面左右翻轉。
+
+回答：調整手勢辨識儲存格，使用原始影像進行辨識，再鏡像顯示預覽並翻轉骨架座標，也依 MediaPipe 對未鏡像輸入的左右手分類慣例交換左右手標籤。
+
+【二、以手勢控制 YouTube】
+
+問題：新增「手勢應用」文字及程式碼儲存格。YouTube 已在 Chrome 開啟時，以 I Love You 手勢啟用或取消控制；控制中，Pointing_Up 傳送 K 播放／暫停，Thumb_Up 向前快轉，Thumb_Down 向後快轉；畫面左下角顯示手勢和操作說明。
+
+回答與選擇：規劃使用 MediaPipe GestureRecognizer、PyAutoGUI 傳送鍵盤快捷鍵，並以手勢放開後重新觸發的方式避免持續辨識造成連發。快轉採用 YouTube 左右方向鍵，每次約 5 秒。使用者選擇在 Chrome 前景時以小型置頂 HUD 顯示狀態；HUD 不應搶走 Chrome 焦點。
+
+焦點方式選擇：使用者選擇只切換至 YouTube 所在的 Chrome 視窗，不使用 Chrome 遠端除錯模式。程式會嘗試還原、啟用並確認該視窗；建議執行前讓 YouTube 分頁作用中，並先點一下播放器。
+
+回答：在 handcheck.ipynb 加入 YouTube 手勢控制儲存格。I Love You 切換控制模式；Pointing_Up 傳送 K；Thumb_Up／Thumb_Down 各傳送一次右／左方向鍵。觸發後須先放開手勢再觸發，以防止快轉連發。左下角顯示目前手勢、控制狀態及操作提示。
+
+【三、Git 設定、提交與推送】
+
+問題：設定 Git 全域 user.name 為 sei、user.email 為 C111134242@nkust.edu.tw，提交目前 repo 程式並推送到雲端。
+
+回答：完成全域 Git 設定，並建立提交 457bda3，訊息為「Add MediaPipe gesture-controlled YouTube notebook」。當時本機沒有設定 remote，因此請使用者提供 GitHub repo URL。
+
+問題：提供 GitHub URL：https://github.com/C111134242/115-programming.git
+
+回答與選擇：第一次直接推送被拒絕，因遠端 main 已有既有提交。檢查發現遠端是完整課程 repo，並且原有筆記本位於 mediapipe example/handcheck.ipynb；本機提交則是獨立的新根提交。為避免強制推送覆蓋遠端內容，先詢問整合方式。使用者選擇更新遠端原有的 mediapipe example/handcheck.ipynb，而不是保留根目錄重複副本。
+
+回答：合併遠端歷史，將最新版 handcheck.ipynb 放到 mediapipe example/handcheck.ipynb，移除根目錄重複檔案，建立提交 a295d41（「Update MediaPipe gesture-controlled YouTube notebook」），並成功推送到 origin/main。推送後工作目錄乾淨。
+
+【四、Streamlit 人體骨架圖片應用】
+
+問題：使用 Streamlit 建立網頁應用，提供「載入圖片」按鈕／選檔對話框，下方左右並排展示原圖與疊加人體骨架的圖片；使用新版 MediaPipe 人體姿勢功能，程式放在 mediapipe example 資料夾，名稱寫作 body¬.py。
+
+回答：將目錄名稱按現有資料夾拼法採用 mediapipe example，並將異常檔名字元解讀為 body.py，新增 mediapipe example/body.py。程式以 Streamlit file_uploader 選圖，左側顯示原圖、右側使用 MediaPipe Tasks PoseLandmarker 疊加骨架；首次辨識時自動下載 Pose Landmarker Lite 模型。未偵測到人體時顯示原圖和提示。
+
+啟動指令：conda run -n iem_python streamlit run "mediapipe example/body.py"
+
+【五、啟動 Streamlit】
+
+問題：相關套件已安裝在 conda 的 iem_python 環境，請啟動程式。
+
+回答：前兩次由工具直接背景執行的命令被逾時機制終止。之後改用獨立背景程序啟動，確認 Streamlit 正常運作，並為避免未經要求對外公開圖片上傳服務，將服務限定在本機 127.0.0.1。
+
+目前服務網址：http://127.0.0.1:8501
+目前程序 PID：5804
+停止方式（PowerShell）：Stop-Process -Id 5804
+
+【六、本整理檔】
+
+問題：將目前為止所有問題和回答統整成純文字檔，命名為 1208。
+
+回答：已建立本檔 1208.txt，保存本次對話主要需求、選擇、程式成果、Git 操作與 Streamlit 啟動資訊。
